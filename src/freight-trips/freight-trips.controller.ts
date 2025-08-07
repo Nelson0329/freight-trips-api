@@ -7,6 +7,8 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  ValidationPipe,
+  UsePipes,
 } from '@nestjs/common';
 import { FreightTripsService } from './freight-trips.service';
 import { CreateFreightTripDto } from './dto/create-freight-trip.dto';
@@ -17,6 +19,7 @@ export class FreightTripsController {
   constructor(private readonly freightTripsService: FreightTripsService) {}
 
   @Post()
+  @UsePipes(new ValidationPipe())
   create(@Body() createFreightTripDto: CreateFreightTripDto) {
     return this.freightTripsService.create(createFreightTripDto);
   }
